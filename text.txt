@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ToDo List</title>
+</head>
+<body>
+
+    <input type="text" placeholder="Enter a task">
+    <button>Add</button>
+
+    <p></p>
+
+    <ol></ol>
+
+    <script>
+        let input = document.querySelector("input");
+        let addBtn = document.querySelector("button");
+        let list = document.querySelector("ol");
+        let message = document.querySelector("p");
+
+        addBtn.addEventListener("click", function() {
+
+            if (input.value == "") {
+                message.innerText = "Enter a task";
+            }
+            else {
+                let task = document.createElement("li");
+                task.innerText = input.value;
+
+                let deleteBtn = document.createElement("button");
+                deleteBtn.innerText = "Delete";
+
+                task.append(deleteBtn);
+                list.append(task);
+
+                input.value = "";
+                message.innerText = "";
+
+                deleteBtn.addEventListener("click", function() {
+                    task.remove();
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
